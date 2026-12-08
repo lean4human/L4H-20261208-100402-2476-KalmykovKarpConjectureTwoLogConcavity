@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-100402-2476-KalmykovKarpConjectureTwoLogConcavity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p=p_1+p_2$ and $q=q_1+q_2$. Define the Gamma-normalized generalized hypergeometric function in equation (3) by\n\n$$\nf(\\mu;x)=\\frac{\\Gamma(\\mathbf a_2+\\mu)}{\\Gamma(\\mathbf b_2+\\mu)}\\,{}_{p}F_{q}(\\mathbf a_1,\\mathbf a_2+\\mu;\\mathbf b_1,\\mathbf b_2+\\mu;x).\n$$\n\nGamma of a vector denotes the product of Gamma values at its entries. For every choice of parameters satisfying the assumptions and each real $x\\ge0$, is $\\mu\\mapsto f(\\mu;x)$ log-concave on $[1,\\infty)$? Since this function is positive and continuous in $\\mu$, this is equivalent to the function Turánian inequality for all $\\mu\\ge1$ and $\\alpha,\\beta\\ge0$.\n\n$$\nf(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)\\ge0.\n$$",
+          "title": "Kalmykov–Karp Conjecture 2 on log-concavity under a hypergeometric parameter shift",
+          "value": "This conjecture asks whether separate elementary symmetric inequalities for the two blocks control the curvature of the logarithm under a shift of the second block. On the positive domain, it would give a nonnegative function Turánian for every pair of nonnegative shifts."
+        },
+        "zh": {
+          "statement": "令 $p=p_1+p_2$、$q=q_1+q_2$。按式（3）定义带 Gamma 归一化因子的广义超几何函数。\n\n$$\nf(\\mu;x)=\\frac{\\Gamma(\\mathbf a_2+\\mu)}{\\Gamma(\\mathbf b_2+\\mu)}\\,{}_{p}F_{q}(\\mathbf a_1,\\mathbf a_2+\\mu;\\mathbf b_1,\\mathbf b_2+\\mu;x).\n$$\n\n向量的 Gamma 值表示对各分量取 Gamma 值后相乘。对于每组满足假设的参数和每个实数 $x\\ge0$，函数 $\\mu\\mapsto f(\\mu;x)$ 在 $[1,\\infty)$ 上是否对数凹？由于该函数取正值且关于 $\\mu$ 连续，这等价于对所有 $\\mu\\ge1$ 与 $\\alpha,\\beta\\ge0$成立的函数 Turánian 不等式。\n\n$$\nf(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)\\ge0.\n$$",
+          "title": "Kalmykov–Karp 猜想 2 的超几何参数移位对数凹性",
+          "value": "这条猜想问，两块参数各自满足的初等对称多项式不等式，能否控制只移位第二块时函数对数的凹性。在正值域上，该凹性将给出任意一对非负移位的函数 Turánian 非负性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. I. Kalmykov",
+          "D. B. Karp"
+        ],
+        "locator": "§3, Conjecture 2, p. 6, function clause. Equation (3), p. 2, specifies the two-block function, and equation (13), p. 5, specifies the parameter inequalities.",
+        "path": "README.md",
+        "prior_credit": "Kalmykov and Karp posed the function clause in Conjecture 2. The fixed TrureTuring result FunctionResult.result disproves the function inequality from Conjecture 1 using a convergent-series witness. Its empty unshifted blocks are allowed in Conjecture 2, so the same witness disproves the proposed log-concavity. TwoBlockResult.result concerns the separate coefficient clause.",
+        "revision": "14138518fee5b5575300a5ecaadc92a07d7fab8a",
+        "sha256": "81db865874150adbd7fcdd12789f25ec329b91ce6706fcbcce08dd5e9e3f3dc8"
+      },
+      "state": "preparing",
+      "target_digest": "2485b908bc286ff969657a2991bcc651b42d99624d9fde0dcf1dcdcd978199fe"
+    }
+  }
 }
