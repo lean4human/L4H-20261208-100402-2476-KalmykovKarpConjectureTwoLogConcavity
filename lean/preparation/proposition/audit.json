@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The unshifted numerator and denominator may both be empty. The shifted denominator is nonempty by p₂≤q₂.",
+      "clause": "parameter-blocks",
+      "conclusion": "The total dimensions satisfy p≤q, giving convergence of the hypergeometric series at every real x.",
+      "definitions": "Equation (3) shifts the second numerator and denominator blocks by the same real μ.",
+      "dependencies": "Fin-indexed real vectors and the Gamma-normalized series.",
+      "hypotheses": "Both numerator lengths are bounded by the matching denominator lengths. The shifted numerator is nonempty. All four vectors have positive entries.",
+      "nonvacuity": "The admissible lengths (0,0,1,12) permit the shifted numerator (1) and a shifted denominator with twelve entries equal to 1/2.",
+      "quantifiers": "Universal over four natural dimensions and four Fin-indexed vectors of real entries.",
+      "scope_and_credit": "arXiv:1611.06724v1, equation (3), §2 opening paragraph on printed p. 2, and §3 Conjecture 2 on p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For p=0 there are no comparisons. For p=1 there is exactly one.",
+      "clause": "blockwise-chain",
+      "conclusion": "The weakly increasing chain ends at e_{q−p}(b) because e₀(a)=1.",
+      "definitions": "Multiset.esymm preserves multiplicities. For each j<p the ratios at degrees (q−j,p−j) and (q−j−1,p−j−1) are compared.",
+      "dependencies": "Multiset.esymm and natural-number indices.",
+      "hypotheses": "All entries are positive and p≤q in each pair, so the indices are in range and the elementary symmetric denominators are positive.",
+      "nonvacuity": "The shifted witness requires 2⁻¹² ≤ 12·2⁻¹¹. The unshifted chain is vacuous.",
+      "quantifiers": "Impose the condition independently on the two parameter pairs, comparing each consecutive pair of ratios.",
+      "scope_and_credit": "Kalmykov and Karp, equation (13), p. 5, and its two blockwise applications in Conjecture 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x=0 only the n=0 term remains. Empty products are one.",
+      "clause": "gamma-normalized-series",
+      "conclusion": "The Lean series equals the function in (3), including xⁿ/n! in each summand.",
+      "definitions": "Expand (1) using the Gamma recurrence for the rising factorial. The prefactor in (3) cancels the initial shifted Gamma factors, leaving the unshifted Pochhammer ratio and the shifted Gamma ratio at μ+n.",
+      "dependencies": "Real.Gamma, ascPochhammer, finite products, Nat.factorial and tsum.",
+      "hypotheses": "The denominator factors are positive. For x>0, the term ratio tends to zero as n grows because the total p≤q.",
+      "nonvacuity": "Empty unshifted blocks give the series in (10), which is used at x=2000 in the witness.",
+      "quantifiers": "Evaluate at every admissible x and μ by summing over natural n.",
+      "scope_and_credit": "arXiv:1611.06724v1, equations (1) and (3), pp. 1–2. Equation (10) on p. 5 is the empty-block specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both x=0 and μ=1 are included, and at x=0 the function is the positive Gamma ratio.",
+      "clause": "argument-and-positivity",
+      "conclusion": "The target records strict positivity throughout the μ interval. The term ratio tends to zero uniformly on compact μ intervals, giving continuity of f and log f.",
+      "definitions": "Take the nonnegative argument domain used in Theorem 3. Each term is nonnegative and the n=0 term is positive.",
+      "dependencies": "Equations (1), (3) and (7), Gamma positivity and uniform convergence on compact intervals.",
+      "hypotheses": "Conjecture 2 leaves x implicit. With positive entries and p₁≤q₁, the formalized range guarantees (7) by Theorem 2(A).",
+      "nonvacuity": "The x=2000 witness uses three convergent positive sums. Its empty unshifted blocks also satisfy (7).",
+      "quantifiers": "All real x≥0 and all real μ≥1.",
+      "scope_and_credit": "arXiv:1611.06724v1, Theorems 2(A) and 3, pp. 4–5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint μ=1 is included, and a zero shift gives equality.",
+      "clause": "log-concavity",
+      "conclusion": "The function must be log-concave in μ, equivalently with a nonnegative function Turánian in the subtraction order of (2).",
+      "definitions": "Concavity of log f at μ+α and μ+β uses complementary weights on the endpoints μ and μ+α+β. Adding the inequalities and exponentiating gives the product ordering in equation (2). Taking equal shifts in the reverse direction gives midpoint concavity, and continuity gives concavity for arbitrary weights.",
+      "dependencies": "Lean verifies the implication to the function Turánian and uses the pinned FunctionResult.result to prove the exact negation.",
+      "hypotheses": "The function is positive and continuous on the stated domain. The equivalent function Turánian has real nonnegative shifts.",
+      "nonvacuity": "For the admissible x=2000 instance, f(3/2;2000)² < f(1;2000)f(2;2000), contradicting midpoint log-concavity.",
+      "quantifiers": "For each admissible x and parameter choice, concavity ranges over all points and convex weights on [1,∞).",
+      "scope_and_credit": "S. I. Kalmykov and D. B. Karp posed the function clause of Conjecture 2, p. 6, in 2016. The function witness is TrureTuring’s FunctionResult.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9defb0b2487e32836d8658701b5debf07339c25fd4abec91269d7f6a5be1dade",
+  "repository": "lean4human/L4H-20261208-100402-2476-KalmykovKarpConjectureTwoLogConcavity",
+  "reviewer_operation": "site-review-uKan462iAdp4aeGHzCGuxdaaMCGLq_q2dVd55uIwcK0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 2 explicitly gives the two length inequalities, two applications of (13), and log-concavity on [1,∞). The §2 opening paragraph on printed p. 2 supplies the standing nonempty shifted numerator convention. Equations (1) and (3) yield the two-block series and its normalization. Conjecture 2 leaves x implicit. The frozen manuscript takes the x≥0 range of Theorem 3, which ensures convergence, positivity and (7) under these hypotheses. On that range the function Turánian is equivalent to log-concavity by continuity. At the fixed function witness both unshifted blocks are empty and x=2000 satisfies (7), so the witness also applies under the wider reading allowing other real x when (7) holds.",
+  "source_digest": "81db865874150adbd7fcdd12789f25ec329b91ce6706fcbcce08dd5e9e3f3dc8",
+  "target_id": "proposition"
+}

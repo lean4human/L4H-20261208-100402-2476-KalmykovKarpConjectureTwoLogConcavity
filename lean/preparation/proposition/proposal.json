@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The four vectors have positive real entries and lengths $p_1,q_1,p_2,q_2$, respectively. Assume $p_1\\le q_1$ and $1\\le p_2\\le q_2$. For each $i=1,2$, put $r=p_i$ and $s=q_i$. Require the chain from equation (13) for that pair of blocks.",
+      "id": "parameter-blocks",
+      "lean_fragment": "p₁ ≤ q₁ → 1 ≤ p₂ → p₂ ≤ q₂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{e_s(\\mathbf b_i)}{e_r(\\mathbf a_i)}\\le\\frac{e_{s-1}(\\mathbf b_i)}{e_{r-1}(\\mathbf a_i)}\\le\\cdots\\le\\frac{e_{s-r+1}(\\mathbf b_i)}{e_1(\\mathbf a_i)}\\le e_{s-r}(\\mathbf b_i).",
+      "id": "blockwise-chain",
+      "lean_fragment": "cond13 a₁ b₁ → cond13 a₂ b₂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f(\\mu;x)=\\frac{\\Gamma(\\mathbf a_2+\\mu)}{\\Gamma(\\mathbf b_2+\\mu)}\\,{}_{p}F_{q}(\\mathbf a_1,\\mathbf a_2+\\mu;\\mathbf b_1,\\mathbf b_2+\\mu;x).",
+      "id": "gamma-normalized-series",
+      "lean_fragment": "∑' n : ℕ, pochRatio a₁ b₁ n * gammaRatio a₂ b₂ (μ + n) * x ^ n / (n.factorial : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $e_k$ denotes the elementary symmetric polynomial of degree $k$, with $e_0=1$. When $r=0$ the chain imposes no inequalities. Products over empty vectors are $1$. Take $x\\ge0$, the real argument range used in Theorem 3. The unshifted hypergeometric factor then satisfies equation (7) of Theorem 1, by Theorem 2(A).",
+      "id": "argument-and-positivity",
+      "lean_fragment": "∀ x : ℝ, 0 ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Gamma of a vector denotes the product of Gamma values at its entries. For every choice of parameters satisfying the assumptions and each real $x\\ge0$, is $\\mu\\mapsto f(\\mu;x)$ log-concave on $[1,\\infty)$? Since this function is positive and continuous in $\\mu$, this is equivalent to the function Turánian inequality for all $\\mu\\ge1$ and $\\alpha,\\beta\\ge0$.",
+      "id": "log-concavity",
+      "lean_fragment": "ConcaveOn ℝ (Set.Ici 1) (fun μ => Real.log (fval a₁ b₁ a₂ b₂ μ x))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-14138518fee5b5575300a5ecaadc92a07d7fab8a",
+  "reading": {
+    "en": {
+      "contribution": "The target retains both blocks and takes the nonnegative argument range of Theorem 3. With the unshifted blocks empty, log-concavity would imply the one-block function Turánian inequality, which the fixed convergent-series witness violates at x=2000.",
+      "credit": "S. I. Kalmykov and D. B. Karp posed Conjecture 2 in arXiv:1611.06724v1 on 21 November 2016. The formal witness is TrureTuring’s FunctionResult.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Kalmykov and Karp ask whether elementary symmetric ratio inequalities on each of two parameter blocks force logarithmic concavity under a common shift of the second block.",
+      "statement": "Let $p=p_1+p_2$ and $q=q_1+q_2$. Define the Gamma-normalized generalized hypergeometric function in equation (3) by\n\n$$\nf(\\mu;x)=\\frac{\\Gamma(\\mathbf a_2+\\mu)}{\\Gamma(\\mathbf b_2+\\mu)}\\,{}_{p}F_{q}(\\mathbf a_1,\\mathbf a_2+\\mu;\\mathbf b_1,\\mathbf b_2+\\mu;x).\n$$\n\nGamma of a vector denotes the product of Gamma values at its entries. For every choice of parameters satisfying the assumptions and each real $x\\ge0$, is $\\mu\\mapsto f(\\mu;x)$ log-concave on $[1,\\infty)$? Since this function is positive and continuous in $\\mu$, this is equivalent to the function Turánian inequality for all $\\mu\\ge1$ and $\\alpha,\\beta\\ge0$.\n\n$$\nf(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)\\ge0.\n$$",
+      "title": "Kalmykov–Karp Conjecture 2 on log-concavity under a hypergeometric parameter shift"
+    },
+    "zh": {
+      "contribution": "冻结题保留两块参数，采用定理 3 的非负实自变量范围。取两个未移位块为空，对数凹性会推出单块函数 Turánian 非负，固定版本的收敛级数反例在 x=2000 处违反该不等式。",
+      "credit": "S. I. Kalmykov 和 D. B. Karp 于 2016 年 11 月 21 日在 arXiv:1611.06724v1 提出猜想 2。形式化反例归于 TrureTuring 在提交 319003fd4fb142c40fd66dcc33ac1295944461b1 的 FunctionResult.result。",
+      "motivation": "Kalmykov 和 Karp 问，两组参数分别满足初等对称多项式的比值链时，广义超几何函数是否关于第二组参数的共同移位对数凹。",
+      "statement": "令 $p=p_1+p_2$、$q=q_1+q_2$。按式（3）定义带 Gamma 归一化因子的广义超几何函数。\n\n$$\nf(\\mu;x)=\\frac{\\Gamma(\\mathbf a_2+\\mu)}{\\Gamma(\\mathbf b_2+\\mu)}\\,{}_{p}F_{q}(\\mathbf a_1,\\mathbf a_2+\\mu;\\mathbf b_1,\\mathbf b_2+\\mu;x).\n$$\n\n向量的 Gamma 值表示对各分量取 Gamma 值后相乘。对于每组满足假设的参数和每个实数 $x\\ge0$，函数 $\\mu\\mapsto f(\\mu;x)$ 在 $[1,\\infty)$ 上是否对数凹？由于该函数取正值且关于 $\\mu$ 连续，这等价于对所有 $\\mu\\ge1$ 与 $\\alpha,\\beta\\ge0$成立的函数 Turánian 不等式。\n\n$$\nf(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)\\ge0.\n$$",
+      "title": "Kalmykov–Karp 猜想 2 的超几何参数移位对数凹性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-100402-2476-KalmykovKarpConjectureTwoLogConcavity",
+  "review_scope": {
+    "boundary_cases": "Empty unshifted blocks are allowed. The shifted numerator is nonempty. At x=0 only the positive constant term contributes. Zero shift gives equality.",
+    "correspondence": {
+      "conclusion": "For every admissible x, f is positive and log f is concave on [1,∞), equivalently with the nonnegative function Turánian stated in the manuscript.",
+      "correspondence": "The bilingual request, frozen manuscript and exact Target.lean agree on the dimensions, parameter shift, ratio chain, positivity, domain and log-concavity.",
+      "definitions": "Equations (1)–(3) give the hypergeometric series and the ordered Turánian. Cancelling the shifted Gamma factors yields fval. Equation (13) gives the two chains.",
+      "hypotheses": "Positive entries, p₁≤q₁, 1≤p₂≤q₂, and (13) on each pair. The explicit x≥0 domain follows Theorem 3.",
+      "reviewer": "site-review-uKan462iAdp4aeGHzCGuxdaaMCGLq_q2dVd55uIwcK0",
+      "scope": "The function clause on the nonnegative x domain. Its coefficient clause has a separate publication. Conjecture 1’s function clause concerns only the specialization with empty unshifted blocks.",
+      "source_statement": "arXiv:1611.06724v1, §3 Conjecture 2, printed p. 6, function log-concavity clause."
+    },
+    "dependencies": "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and FunctionResult.result at TrureTuring revision 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "Natural block lengths and indices, positive real entries, real x≥0 and μ≥1. The equivalent Turánian uses real α,β≥0.",
+    "nonvacuity": "The lengths (0,0,1,12), shifted entries 1 and twelve copies of 1/2, x=2000, μ=1 and α=β=1/2 give a strictly negative function Turánian.",
+    "preparer": "site-publication-14138518fee5b5575300a5ecaadc92a07d7fab8a",
+    "reviewer": "site-review-uKan462iAdp4aeGHzCGuxdaaMCGLq_q2dVd55uIwcK0",
+    "source_sha256": "81db865874150adbd7fcdd12789f25ec329b91ce6706fcbcce08dd5e9e3f3dc8",
+    "target_digest": "2485b908bc286ff969657a2991bcc651b42d99624d9fde0dcf1dcdcd978199fe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. I. Kalmykov",
+      "D. B. Karp"
+    ],
+    "locator": "§3, Conjecture 2, p. 6, function clause. Equation (3), p. 2, specifies the two-block function, and equation (13), p. 5, specifies the parameter inequalities.",
+    "path": "README.md",
+    "prior_credit": "Kalmykov and Karp posed the function clause in Conjecture 2. The fixed TrureTuring result FunctionResult.result disproves the function inequality from Conjecture 1 using a convergent-series witness. Its empty unshifted blocks are allowed in Conjecture 2, so the same witness disproves the proposed log-concavity. TwoBlockResult.result concerns the separate coefficient clause.",
+    "revision": "14138518fee5b5575300a5ecaadc92a07d7fab8a",
+    "sha256": "81db865874150adbd7fcdd12789f25ec329b91ce6706fcbcce08dd5e9e3f3dc8"
+  },
+  "source_digest": "81db865874150adbd7fcdd12789f25ec329b91ce6706fcbcce08dd5e9e3f3dc8",
+  "sources": {
+    "README.md": {
+      "sha256": "81db865874150adbd7fcdd12789f25ec329b91ce6706fcbcce08dd5e9e3f3dc8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.Function\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Basic\nimport Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.RingTheory.MvPolynomial.Symmetric.Defs\nimport Mathlib.RingTheory.Polynomial.Pochhammer\n\nopen scoped BigOperators\n\n/-- The elementary symmetric polynomial of the indexed entries of a vector. -/\nnoncomputable def KalmykovKarpLogConcavity.esymm {p : ℕ} (a : Fin p → ℝ) (k : ℕ) : ℝ :=\n  ((Finset.univ : Finset (Fin p)).val.map a).esymm k\n\n/-- The consecutive comparisons of equation (13), with the degree-zero term equal to one. -/\ndef KalmykovKarpLogConcavity.cond13 {p q : ℕ} (a : Fin p → ℝ) (b : Fin q → ℝ) : Prop :=\n  ∀ j : ℕ, j < p →\n    esymm b (q - j) / esymm a (p - j) ≤\n      esymm b (q - j - 1) / esymm a (p - j - 1)\n\n/-- The rising factorial product ratio of the unshifted blocks. -/\nnoncomputable def KalmykovKarpLogConcavity.pochRatio {p q : ℕ}\n    (a : Fin p → ℝ) (b : Fin q → ℝ) (n : ℕ) : ℝ :=\n  (∏ i, (ascPochhammer ℝ n).eval (a i)) /\n    ∏ j, (ascPochhammer ℝ n).eval (b j)\n\n/-- The Gamma product ratio of the shifted blocks. -/\nnoncomputable def KalmykovKarpLogConcavity.gammaRatio {p q : ℕ}\n    (a : Fin p → ℝ) (b : Fin q → ℝ) (t : ℝ) : ℝ :=\n  (∏ i, Real.Gamma (a i + t)) / ∏ j, Real.Gamma (b j + t)\n\n/-- The series of equation (3) after cancellation of the shifted Gamma factors. -/\nnoncomputable def KalmykovKarpLogConcavity.fval {p₁ q₁ p₂ q₂ : ℕ}\n    (a₁ : Fin p₁ → ℝ) (b₁ : Fin q₁ → ℝ)\n    (a₂ : Fin p₂ → ℝ) (b₂ : Fin q₂ → ℝ) (μ x : ℝ) : ℝ :=\n  ∑' n : ℕ, pochRatio a₁ b₁ n * gammaRatio a₂ b₂ (μ + n) * x ^ n / (n.factorial : ℝ)\n\nopen KalmykovKarpLogConcavity\n\n/-- The function log-concavity clause of Conjecture 2 for nonnegative real arguments. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p₁ q₁ p₂ q₂ : ℕ)\n    (a₁ : Fin p₁ → ℝ) (b₁ : Fin q₁ → ℝ)\n    (a₂ : Fin p₂ → ℝ) (b₂ : Fin q₂ → ℝ),\n    p₁ ≤ q₁ → 1 ≤ p₂ → p₂ ≤ q₂ →\n      (∀ i, 0 < a₁ i) → (∀ j, 0 < b₁ j) →\n      (∀ i, 0 < a₂ i) → (∀ j, 0 < b₂ j) →\n      cond13 a₁ b₁ → cond13 a₂ b₂ →\n      ∀ x : ℝ, 0 ≤ x →\n        (∀ μ : ℝ, 1 ≤ μ → 0 < fval a₁ b₁ a₂ b₂ μ x) ∧\n          ConcaveOn ℝ (Set.Ici 1) (fun μ => Real.log (fval a₁ b₁ a₂ b₂ μ x))\n",
+    "state": "preparing",
+    "target_digest": "2485b908bc286ff969657a2991bcc651b42d99624d9fde0dcf1dcdcd978199fe"
+  },
+  "target_id": "proposition"
+}
